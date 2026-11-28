@@ -61,15 +61,52 @@ Each synchronized evaluation snapshot is replayed through the kinematic decision
 
 Class identifiers must remain identical to `ModelConfig::classes` in the parent repository's `src/config.rs` and `configs/dataset.yaml`. Both `civicsense_data_pack::classes::CLASS_NAMES` (Rust) and `civicsense_datapack.schema.CIVICSENSE_CLASSES` (Python) enforce this table; validators reject any `class_id` outside `0..7`.
 
-| `class_id` | Class Name | Description |
-| :--- | :--- | :--- |
-| `0` | `stop_sign` | Regulatory stop sign |
-| `1` | `traffic_light` | Traffic signal head (red, yellow, green) |
-| `2` | `crosswalk` | Pedestrian crossing markings |
-| `3` | `vehicle` | Passenger car, motorcycle, or light vehicle |
-| `4` | `truck` | Heavy commercial truck |
-| `5` | `bus` | Transit or coach bus |
-| `6` | `intersection_zone` | Junction box region evaluated for occupancy |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="14%" align="center"><code>class_id</code></th>
+      <th width="28%" align="left">Class Identifier</th>
+      <th width="58%" align="left">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><img src="https://img.shields.io/badge/0-B91C1C?style=flat-square" alt="0"/></td>
+      <td><code>stop_sign</code></td>
+      <td>Regulatory stop sign</td>
+    </tr>
+    <tr>
+      <td align="center"><img src="https://img.shields.io/badge/1-B45309?style=flat-square" alt="1"/></td>
+      <td><code>traffic_light</code></td>
+      <td>Traffic signal head (red, yellow, green)</td>
+    </tr>
+    <tr>
+      <td align="center"><img src="https://img.shields.io/badge/2-1D4ED8?style=flat-square" alt="2"/></td>
+      <td><code>crosswalk</code></td>
+      <td>Pedestrian crossing markings</td>
+    </tr>
+    <tr>
+      <td align="center"><img src="https://img.shields.io/badge/3-047857?style=flat-square" alt="3"/></td>
+      <td><code>vehicle</code></td>
+      <td>Passenger car, motorcycle, or light vehicle</td>
+    </tr>
+    <tr>
+      <td align="center"><img src="https://img.shields.io/badge/4-0E7490?style=flat-square" alt="4"/></td>
+      <td><code>truck</code></td>
+      <td>Heavy commercial truck</td>
+    </tr>
+    <tr>
+      <td align="center"><img src="https://img.shields.io/badge/5-6D28D9?style=flat-square" alt="5"/></td>
+      <td><code>bus</code></td>
+      <td>Transit or coach bus</td>
+    </tr>
+    <tr>
+      <td align="center"><img src="https://img.shields.io/badge/6-BE185D?style=flat-square" alt="6"/></td>
+      <td><code>intersection_zone</code></td>
+      <td>Junction box region evaluated for occupancy</td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
@@ -165,12 +202,42 @@ Seed records cover the five canonical scenarios: `green_clear` (`safe`), `yellow
 
 ## Public Dataset Sources
 
-| Dataset | Mapped Categories | Aggregator Script | Upstream License |
-| :--- | :--- | :--- | :--- |
-| **COCO 2017** | `car`, `motorcycle`, `bus`, `truck`, `traffic light`, `stop sign` | `aggregate_coco.py` | CC BY 4.0 |
-| **BDD100K** | `car`, `bus`, `truck`, `other vehicle`, `traffic light`, `stop sign` | `aggregate_bdd100k.py` | CC BY-NC-SA 4.0 |
-| **UA-DETRAC** | Dense urban vehicles | Follows COCO/BDD pattern | Research request |
-| **CARLA / SUMO** | Synthetic ground-truth snapshots | Field record generator | Per-project |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="20%" align="left">Dataset</th>
+      <th width="38%" align="left">Mapped Categories</th>
+      <th width="24%" align="left">Aggregator</th>
+      <th width="18%" align="center">License</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>COCO 2017</strong></td>
+      <td><code>car</code>, <code>motorcycle</code>, <code>bus</code>, <code>truck</code>, <code>traffic light</code>, <code>stop sign</code></td>
+      <td><code>aggregate_coco.py</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/CC_BY_4.0-047857?style=flat-square" alt="CC BY 4.0"/></td>
+    </tr>
+    <tr>
+      <td><strong>BDD100K</strong></td>
+      <td><code>car</code>, <code>bus</code>, <code>truck</code>, <code>other vehicle</code>, <code>traffic light</code>, <code>stop sign</code></td>
+      <td><code>aggregate_bdd100k.py</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/CC_BY--NC--SA-1D4ED8?style=flat-square" alt="CC BY-NC-SA 4.0"/></td>
+    </tr>
+    <tr>
+      <td><strong>UA-DETRAC</strong></td>
+      <td>Dense urban vehicles</td>
+      <td>Follows COCO / BDD pattern</td>
+      <td align="center"><img src="https://img.shields.io/badge/Research-B45309?style=flat-square" alt="Research"/></td>
+    </tr>
+    <tr>
+      <td><strong>CARLA / SUMO</strong></td>
+      <td>Synthetic ground-truth snapshots</td>
+      <td>Field record generator</td>
+      <td align="center"><img src="https://img.shields.io/badge/Per--Project-475569?style=flat-square" alt="Per-project"/></td>
+    </tr>
+  </tbody>
+</table>
 
 Each aggregator maps upstream labels into the 7-class vocabulary, discards images lacking any target class, writes normalized YOLO `.txt` annotations, and verifies the resulting split with `civicsense-data`.
 
