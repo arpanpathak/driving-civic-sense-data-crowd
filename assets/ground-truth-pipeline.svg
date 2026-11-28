@@ -1,83 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="700" viewBox="0 0 1060 700" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #1B1F27; }
+    .title { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
+    .subtitle { font-size: 12.5px; fill: #566070; }
+    .zone-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.45px; text-transform: uppercase; }
+    .card-title { font-size: 12.8px; font-weight: 700; }
+    .card-body { font-size: 11px; fill: #566070; }
+    .card-mono { font-size: 10.5px; font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; fill: #1B1F27; font-weight: 500; }
+    .pill { font-size: 10.8px; font-weight: 700; letter-spacing: 0.3px; }
+    .pill-sm { font-size: 10.5px; font-weight: 600; }
+    .tag { font-size: 9.8px; font-weight: 700; letter-spacing: 0.25px; }
+    .edge-lbl { font-size: 10.2px; font-weight: 600; }
+    .footer { font-size: 11.2px; font-weight: 600; }
+  </style>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-      <polygon points="0 0, 10 5, 0 10" fill="#64748b"/>
-    </marker>
-    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#f5f3ff"/>
-    </linearGradient>
+    <filter id="lift" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#1B2430" flood-opacity="0.10"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1B2430" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1A5FC4"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B7A3A"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#9A5600"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#BF3620"/></marker><marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6240C4"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0E7168"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#525C6B"/></marker>
   </defs>
-
-  <rect x="0" y="0" width="1060" height="700" rx="12" fill="#fafafd"/>
-
-  <text x="530" y="42" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">CivicSense Ground-Truth Manifest Pipeline</text>
-  <text x="530" y="66" text-anchor="middle" font-size="14" fill="#64748b">how field records become a versioned, CI-validated manifest the validator scores</text>
-
-  <!-- Row 1: collection -->
-  <g>
-    <rect x="60" y="100" width="280" height="80" rx="10" fill="url(#card)" stroke="#cbd5e1"/>
-    <text x="200" y="128" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">In-vehicle capture</text>
-    <text x="200" y="148" text-anchor="middle" font-size="11" fill="#64748b">dashcam + OBD-II + GNSS</text>
-    <text x="200" y="164" text-anchor="middle" font-size="11" fill="#94a3b8">SPaT via V2I when available</text>
-
-    <rect x="390" y="100" width="280" height="80" rx="10" fill="url(#card)" stroke="#cbd5e1"/>
-    <text x="530" y="128" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Snapshot builder</text>
-    <text x="530" y="148" text-anchor="middle" font-size="11" fill="#64748b">syncs ego + detections + signal</text>
-    <text x="530" y="164" text-anchor="middle" font-size="11" fill="#94a3b8">one record per event window</text>
-
-    <rect x="720" y="100" width="280" height="80" rx="10" fill="url(#card)" stroke="#cbd5e1"/>
-    <text x="860" y="128" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Human verdict</text>
-    <text x="860" y="148" text-anchor="middle" font-size="11" fill="#64748b">outcome + expected WarningLevel</text>
-    <text x="860" y="164" text-anchor="middle" font-size="11" fill="#94a3b8">annotated before any scoring</text>
-  </g>
-
-  <line x1="200" y1="180" x2="350" y2="222" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="530" y1="180" x2="530" y2="222" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="860" y1="180" x2="710" y2="222" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Row 2: manifest -->
-  <rect x="180" y="227" width="700" height="92" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
-  <text x="530" y="254" text-anchor="middle" font-size="15" font-weight="700" fill="#6d28d9">1. Versioned manifest - validation/ground-truth/manifest.json</text>
-  <text x="530" y="276" text-anchor="middle" font-size="11.5" fill="#7c5a44">id - timestamp - ego{lat, lon, speed, heading, distance_to_stop_line}</text>
-  <text x="530" y="296" text-anchor="middle" font-size="11.5" fill="#7c5a44">light - time_to_red - detections[] - outcome - expected_level</text>
-
-  <line x1="430" y1="319" x2="360" y2="349" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="630" y1="319" x2="700" y2="349" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Row 3: validate + score -->
-  <rect x="110" y="353" width="380" height="96" rx="12" fill="url(#card)" stroke="#2563eb" stroke-width="2"/>
-  <text x="300" y="382" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">2. Batch validator</text>
-  <text x="300" y="404" text-anchor="middle" font-size="12" fill="#3b82f6">civicsense-data validate</text>
-  <text x="300" y="424" text-anchor="middle" font-size="11.5" fill="#64748b">schema, ranges, class ids, timestamps</text>
-
-  <rect x="570" y="353" width="380" height="96" rx="12" fill="url(#card)" stroke="#ea580c" stroke-width="2"/>
-  <text x="760" y="382" text-anchor="middle" font-size="15" font-weight="700" fill="#c2410c">3. Score engine</text>
-  <text x="760" y="404" text-anchor="middle" font-size="12" fill="#ea580c">evaluate_safety vs expected_level</text>
-  <text x="760" y="424" text-anchor="middle" font-size="11.5" fill="#64748b">per-class TP / FP / FN / TN</text>
-
-  <line x1="492" y1="401" x2="566" y2="401" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Row 4: outcome -->
-  <rect x="290" y="486" width="480" height="86" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="530" y="512" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">4. Accepted records</text>
-  <text x="530" y="534" text-anchor="middle" font-size="11.5" fill="#4ade80">passed CI validation on every push to main</text>
-  <text x="530" y="554" text-anchor="middle" font-size="11.5" fill="#64748b">ground truth the model is graded against - only as honest as its data</text>
-
-  <line x1="530" y1="449" x2="530" y2="481" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Row 5: guarantees -->
-  <g>
-    <rect x="100" y="600" width="250" height="56" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-    <text x="225" y="626" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">single source of truth</text>
-    <text x="225" y="644" text-anchor="middle" font-size="11" fill="#64748b">schema lives in ground_truth.rs</text>
-
-    <rect x="380" y="600" width="250" height="56" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
-    <text x="505" y="626" text-anchor="middle" font-size="13" font-weight="700" fill="#a16207">human-first labelling</text>
-    <text x="505" y="644" text-anchor="middle" font-size="11" fill="#64748b">verdicts locked before scoring</text>
-
-    <rect x="660" y="600" width="300" height="56" rx="12" fill="#fdf4ff" stroke="#a855f7" stroke-width="2"/>
-    <text x="810" y="626" text-anchor="middle" font-size="13" font-weight="700" fill="#7e22ce">CI-enforced integrity</text>
-    <text x="810" y="644" text-anchor="middle" font-size="11" fill="#64748b">invalid record fails the pipeline build</text>
-  </g>
+  <rect x="1" y="1" width="1098" height="298" rx="16" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1.2"/><text x="28" y="38" class="title">Ground-Truth Manifest Governance</text><text x="28" y="58" class="subtitle">Versioned, schema-validated field records kept lean in Git without redistributing proprietary pixels</text><rect x="953" y="20" width="119" height="26" rx="13" fill="#E4F5E9" stroke="#BCE4C8" stroke-width="1"/><text x="1012.5" y="37" text-anchor="middle" class="pill" fill="#1B7A3A">MIT LICENSED</text><line x1="28" y1="72" x2="1072" y2="72" stroke="#DCE0E7" stroke-width="1"/><g filter="url(#lift)"><rect x="28" y="98" width="226" height="128" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 40,98 L 242,98 Q 254,98 254,102 L 254,103 L 28,103 L 28,102 Q 28,98 40,98 Z" fill="#525C6B"/></g><rect x="40" y="112" width="26" height="26" rx="7" fill="#F1F3F6"/><g transform="translate(43.5,115.5) scale(0.79)" fill="#525C6B"><path d="M14 11c0 .55-.45 1-1 1H4c-.55 0-1-.45-1-1s.45-1 1-1h9c.55 0 1 .45 1 1zM3 7c0 .55.45 1 1 1h9c.55 0 1-.45 1-1s-.45-1-1-1H4c-.55 0-1 .45-1 1zm7 8c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1s.45 1 1 1h5c.55 0 1-.45 1-1zm8.01-2.13.71-.71a.996.996 0 0 1 1.41 0l.71.71c.39.39.39 1.02 0 1.41l-.71.71-2.12-2.12zm-.71.71-5.16 5.16c-.09.09-.14.21-.14.35v1.41c0 .28.22.5.5.5h1.41c.13 0 .26-.05.35-.15l5.16-5.16-2.12-2.11z"/></g><text x="74" y="129.5" class="card-title">Field / Sim Capture</text><text x="42" y="153" class="card-body">Manual dashcam / V2I</text><text x="42" y="170.5" class="card-body">CARLA &amp; SUMO runs</text><text x="42" y="188.0" class="card-body">Outcome annotation</text><g filter="url(#lift)"><rect x="300" y="98" width="232" height="128" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 312,98 L 520,98 Q 532,98 532,102 L 532,103 L 300,103 L 300,102 Q 300,98 312,98 Z" fill="#1A5FC4"/></g><rect x="312" y="112" width="26" height="26" rx="7" fill="#E8F0FE"/><g transform="translate(315.5,115.5) scale(0.79)" fill="#1A5FC4"><path d="M14.59 2.59c-.38-.38-.89-.59-1.42-.59H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8.83c0-.53-.21-1.04-.59-1.41l-4.82-4.83zM15 18H9c-.55 0-1-.45-1-1s.45-1 1-1h6c.55 0 1 .45 1 1s-.45 1-1 1zm0-4H9c-.55 0-1-.45-1-1s.45-1 1-1h6c.55 0 1 .45 1 1s-.45 1-1 1zm-2-6V3.5L18.5 9H14c-.55 0-1-.45-1-1z"/></g><text x="346" y="129.5" class="card-title">Manifest Record</text><text x="314" y="153" class="card-mono">validation/ground-truth/</text><text x="314" y="170.5" class="card-mono">manifest.json (JSON)</text><text x="314" y="188.0" class="card-body">1:1 engine input schema</text><g filter="url(#lift)"><rect x="578" y="98" width="230" height="128" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 590,98 L 796,98 Q 808,98 808,102 L 808,103 L 578,103 L 578,102 Q 578,98 590,98 Z" fill="#9A5600"/></g><rect x="590" y="112" width="26" height="26" rx="7" fill="#FFF2DC"/><g transform="translate(593.5,115.5) scale(0.79)" fill="#9A5600"><path d="m11.3 2.26-6 2.25C4.52 4.81 4 5.55 4 6.39v4.7c0 4.83 3.13 9.37 7.43 10.75.37.12.77.12 1.14 0 4.3-1.38 7.43-5.91 7.43-10.75v-4.7a2 2 0 0 0-1.3-1.87l-6-2.25c-.45-.18-.95-.18-1.4-.01z"/></g><text x="624" y="129.5" class="card-title">CI Rust Validator</text><text x="592" y="153" class="card-mono">ground_truth.rs</text><text x="592" y="170.5" class="card-body">Range &amp; enum checks</text><text x="592" y="188.0" class="card-body">Clippy + pytest gate</text><g filter="url(#lift)"><rect x="854" y="98" width="218" height="128" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 866,98 L 1060,98 Q 1072,98 1072,102 L 1072,103 L 854,103 L 854,102 Q 854,98 866,98 Z" fill="#1B7A3A"/></g><rect x="866" y="112" width="26" height="26" rx="7" fill="#E4F5E9"/><g transform="translate(869.5,115.5) scale(0.79)" fill="#1B7A3A"><path d="M3 6c-.55 0-1 .45-1 1v13c0 1.1.9 2 2 2h13c.55 0 1-.45 1-1s-.45-1-1-1H5c-.55 0-1-.45-1-1V7c0-.55-.45-1-1-1zm17-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 9h-8c-.55 0-1-.45-1-1s.45-1 1-1h8c.55 0 1 .45 1 1s-.45 1-1 1zm-4 4h-4c-.55 0-1-.45-1-1s.45-1 1-1h4c.55 0 1 .45 1 1s-.45 1-1 1zm4-8h-8c-.55 0-1-.45-1-1s.45-1 1-1h8c.55 0 1 .45 1 1s-.45 1-1 1z"/></g><text x="900" y="129.5" class="card-title">Audit-Ready Corpus</text><text x="868" y="153" class="card-body">Reproducible PR diffs</text><text x="868" y="170.5" class="card-body">Zero video bloat in Git</text><text x="868" y="188.0" class="card-body">Consumed as submodule</text><line x1="254" y1="162" x2="298" y2="162" stroke="#525C6B" stroke-width="1.8" marker-end="url(#arr-gray)"/><text x="276.0" y="154.0" text-anchor="middle" class="edge-lbl" fill="#525C6B">JSON</text><line x1="532" y1="162" x2="576" y2="162" stroke="#1A5FC4" stroke-width="1.8" marker-end="url(#arr-blue)"/><text x="554.0" y="154.0" text-anchor="middle" class="edge-lbl" fill="#1A5FC4">Check</text><line x1="808" y1="162" x2="852" y2="162" stroke="#9A5600" stroke-width="1.8" marker-end="url(#arr-amber)"/><text x="830.0" y="154.0" text-anchor="middle" class="edge-lbl" fill="#9A5600">Pass</text><rect x="28" y="258" width="1044" height="28" rx="8" fill="#DFF4F2" stroke="#B2E3DD" stroke-width="1"/><text x="550.0" y="276" text-anchor="middle" class="footer" fill="#0E7168">Every PR passes: make validate &amp;&amp; make lint &amp;&amp; PYTHONPATH=python python3 python/tests/test_schema.py</text>
 </svg>

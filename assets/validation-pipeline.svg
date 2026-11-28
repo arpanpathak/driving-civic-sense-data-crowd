@@ -1,91 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="700" viewBox="0 0 1060 700" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 320" width="1120" height="320">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #1B1F27; }
+    .title { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
+    .subtitle { font-size: 12.5px; fill: #566070; }
+    .zone-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.45px; text-transform: uppercase; }
+    .card-title { font-size: 12.8px; font-weight: 700; }
+    .card-body { font-size: 11px; fill: #566070; }
+    .card-mono { font-size: 10.5px; font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; fill: #1B1F27; font-weight: 500; }
+    .pill { font-size: 10.8px; font-weight: 700; letter-spacing: 0.3px; }
+    .pill-sm { font-size: 10.5px; font-weight: 600; }
+    .tag { font-size: 9.8px; font-weight: 700; letter-spacing: 0.25px; }
+    .edge-lbl { font-size: 10.2px; font-weight: 600; }
+    .footer { font-size: 11.2px; font-weight: 600; }
+  </style>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-      <polygon points="0 0, 10 5, 0 10" fill="#64748b"/>
-    </marker>
-    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#fbf3ee"/>
-    </linearGradient>
+    <filter id="lift" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#1B2430" flood-opacity="0.10"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1B2430" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1A5FC4"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B7A3A"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#9A5600"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#BF3620"/></marker><marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6240C4"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0E7168"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#525C6B"/></marker>
   </defs>
-
-  <rect x="0" y="0" width="1060" height="700" rx="12" fill="#fdfbfa"/>
-
-  <text x="530" y="42" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">CivicSense Field-Validation Pipeline</text>
-  <text x="530" y="66" text-anchor="middle" font-size="14" fill="#64748b">synchronised snapshots score the kinematic decision engine against human ground truth</text>
-
-  <!-- Row 1: sources -->
-  <g>
-    <rect x="60" y="100" width="280" height="80" rx="10" fill="url(#card)" stroke="#cbd5e1"/>
-    <text x="200" y="128" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Dashcam capture</text>
-    <text x="200" y="148" text-anchor="middle" font-size="11" fill="#64748b">30 - 60 fps RGB + frame metadata</text>
-    <text x="200" y="164" text-anchor="middle" font-size="11" fill="#94a3b8">every frame time-stamped</text>
-
-    <rect x="390" y="100" width="280" height="80" rx="10" fill="url(#card)" stroke="#cbd5e1"/>
-    <text x="530" y="128" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Sensors &amp; V2I</text>
-    <text x="530" y="148" text-anchor="middle" font-size="11" fill="#64748b">OBD-II speed - GNSS position</text>
-    <text x="530" y="164" text-anchor="middle" font-size="11" fill="#94a3b8">SPaT phase &amp; timing</text>
-
-    <rect x="720" y="100" width="280" height="80" rx="10" fill="url(#card)" stroke="#cbd5e1"/>
-    <text x="860" y="128" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Human annotation</text>
-    <text x="860" y="148" text-anchor="middle" font-size="11" fill="#64748b">outcome + expected warning level</text>
-    <text x="860" y="164" text-anchor="middle" font-size="11" fill="#94a3b8">what a correct co-pilot should say</text>
-  </g>
-
-  <line x1="200" y1="180" x2="350" y2="222" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="530" y1="180" x2="530" y2="222" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="860" y1="180" x2="710" y2="222" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Row 2: synchronised snapshot -->
-  <rect x="200" y="227" width="660" height="92" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
-  <text x="530" y="254" text-anchor="middle" font-size="15" font-weight="700" fill="#9a3412">1. Synchronised snapshot - ground_truth.rs schema</text>
-  <text x="530" y="276" text-anchor="middle" font-size="11.5" fill="#c2410c">ego.speed - ego.distance_to_stop_line - light - time_to_red</text>
-  <text x="530" y="296" text-anchor="middle" font-size="11.5" fill="#7c5a44">detections[bbox, class_id, speed, lateral_speed, lane] - outcome - expected_level</text>
-
-  <line x1="530" y1="319" x2="530" y2="348" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Row 3: engine vs expected -->
-  <rect x="110" y="353" width="380" height="96" rx="12" fill="url(#card)" stroke="#2563eb" stroke-width="2"/>
-  <text x="300" y="382" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">2. Decision engine</text>
-  <text x="300" y="404" text-anchor="middle" font-size="12" fill="#3b82f6">evaluate_safety(snapshot)</text>
-  <text x="300" y="424" text-anchor="middle" font-size="11.5" fill="#64748b">kinematic rules -> WarningLevel</text>
-
-  <rect x="570" y="353" width="380" height="96" rx="12" fill="url(#card)" stroke="#7c3aed" stroke-width="2"/>
-  <text x="760" y="382" text-anchor="middle" font-size="15" font-weight="700" fill="#6d28d9">3. Expected verdict</text>
-  <text x="760" y="404" text-anchor="middle" font-size="12" fill="#8b5cf6">human-annotated outcome</text>
-  <text x="760" y="424" text-anchor="middle" font-size="11.5" fill="#64748b">the ground truth for scoring</text>
-
-  <line x1="530" y1="401" x2="560" y2="401" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Row 4: confusion matrix -->
-  <rect x="290" y="486" width="480" height="86" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="530" y="512" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">4. Score - 2x2 confusion matrix per class</text>
-  <g font-size="11.5" text-anchor="middle">
-    <rect x="330" y="522" width="64" height="26" fill="#dcfce7" stroke="#16a34a"/><text x="362" y="539" fill="#15803d">TP</text>
-    <rect x="394" y="522" width="64" height="26" fill="#fee2e2" stroke="#ef4444"/><text x="426" y="539" fill="#b91c1c">FP</text>
-    <rect x="458" y="522" width="64" height="26" fill="#fee2e2" stroke="#ef4444"/><text x="490" y="539" fill="#b91c1c">FN</text>
-    <rect x="522" y="522" width="64" height="26" fill="#dcfce7" stroke="#16a34a"/><text x="554" y="539" fill="#15803d">TN</text>
-  </g>
-  <text x="638" y="540" fill="#64748b" font-size="11" text-anchor="middle">missed alert = FN</text>
-
-  <line x1="530" y1="449" x2="530" y2="481" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Row 5: metrics chips -->
-  <g>
-    <rect x="100" y="600" width="180" height="56" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-    <text x="190" y="626" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">accuracy</text>
-    <text x="190" y="644" text-anchor="middle" font-size="11" fill="#64748b">(TP+TN)/N</text>
-
-    <rect x="310" y="600" width="180" height="56" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-    <text x="400" y="626" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">F1 score</text>
-    <text x="400" y="644" text-anchor="middle" font-size="11" fill="#64748b">precision - recall</text>
-
-    <rect x="520" y="600" width="220" height="56" rx="12" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
-    <text x="630" y="626" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">missed-alert rate</text>
-    <text x="630" y="644" text-anchor="middle" font-size="11" fill="#64748b">FN / (TP+FN) - the safety metric</text>
-
-    <rect x="770" y="600" width="190" height="56" rx="12" fill="#fdf4ff" stroke="#a855f7" stroke-width="2"/>
-    <text x="865" y="626" text-anchor="middle" font-size="13" font-weight="700" fill="#7e22ce">false-alarm rate</text>
-    <text x="865" y="644" text-anchor="middle" font-size="11" fill="#64748b">FP / (FP+TN)</text>
-  </g>
+  <rect x="1" y="1" width="1118" height="318" rx="16" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1.2"/><text x="28" y="38" class="title">Field-Validation Scoring Pipeline</text><text x="28" y="58" class="subtitle">Replaying synchronized road snapshots through the deterministic decision engine to compute precision, recall, and latency</text><rect x="928" y="20" width="164" height="26" rx="13" fill="#EFE9FD" stroke="#D8CBF8" stroke-width="1"/><text x="1010.0" y="37" text-anchor="middle" class="pill" fill="#6240C4">SECTION VI · PAPER</text><line x1="28" y1="72" x2="1092" y2="72" stroke="#DCE0E7" stroke-width="1"/><g filter="url(#lift)"><rect x="28" y="100" width="236" height="144" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 40,100 L 252,100 Q 264,100 264,104 L 264,105 L 28,105 L 28,104 Q 28,100 40,100 Z" fill="#1A5FC4"/></g><rect x="40" y="114" width="26" height="26" rx="7" fill="#E8F0FE"/><g transform="translate(43.5,117.5) scale(0.79)" fill="#1A5FC4"><path d="M10 3h4c.55 0 1-.45 1-1s-.45-1-1-1h-4c-.55 0-1 .45-1 1s.45 1 1 1zm9.03 4.39.75-.75a.993.993 0 0 0 0-1.4l-.01-.01a.993.993 0 0 0-1.4 0l-.75.75A8.962 8.962 0 0 0 12 4c-4.8 0-8.88 3.96-9 8.76A8.998 8.998 0 0 0 12 22a8.994 8.994 0 0 0 7.03-14.61zM13 13c0 .55-.45 1-1 1s-1-.45-1-1V9c0-.55.45-1 1-1s1 .45 1 1v4z"/></g><text x="74" y="131.5" class="card-title">Synchronized Snapshot</text><text x="42" y="155" class="card-body">Ego speed &amp; stop-line dist</text><text x="42" y="172.5" class="card-body">Signal phase + time-to-red</text><text x="42" y="190.0" class="card-body">Tracked vehicles &amp; lanes</text><text x="42" y="207.5" class="card-mono">GPS / PPS clock-aligned</text><g filter="url(#lift)"><rect x="312" y="100" width="230" height="144" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 324,100 L 530,100 Q 542,100 542,104 L 542,105 L 312,105 L 312,104 Q 312,100 324,100 Z" fill="#9A5600"/></g><rect x="324" y="114" width="26" height="26" rx="7" fill="#FFF2DC"/><g transform="translate(327.5,117.5) scale(0.79)" fill="#9A5600"><path d="m15.83 10.29-2.12-2.12a.996.996 0 1 1 1.41-1.41l1.41 1.41 3.54-3.54a.996.996 0 1 1 1.41 1.41l-4.24 4.24c-.39.4-1.02.4-1.41.01zM10 7H3c-.55 0-1 .45-1 1s.45 1 1 1h7c.55 0 1-.45 1-1s-.45-1-1-1zm10.29 5.71a.996.996 0 0 0-1.41 0L17 14.59l-1.88-1.88a.996.996 0 1 0-1.41 1.41L15.59 16l-1.88 1.88a.996.996 0 1 0 1.41 1.41L17 17.41l1.88 1.88a.996.996 0 1 0 1.41-1.41L18.41 16l1.88-1.88a.996.996 0 0 0 0-1.41zM10 15H3c-.55 0-1 .45-1 1s.45 1 1 1h7c.55 0 1-.45 1-1s-.45-1-1-1z"/></g><text x="358" y="131.5" class="card-title">Kinematic Engine</text><text x="326" y="155" class="card-mono">evaluate_safety(...)</text><text x="326" y="172.5" class="card-body">Pure deterministic Rust</text><text x="326" y="190.0" class="card-body">Zero training data</text><text x="326" y="207.5" class="card-mono">Safe | Caution | Warn | Crit</text><g filter="url(#lift)"><rect x="590" y="100" width="232" height="144" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 602,100 L 810,100 Q 822,100 822,104 L 822,105 L 590,105 L 590,104 Q 590,100 602,100 Z" fill="#6240C4"/></g><rect x="602" y="114" width="26" height="26" rx="7" fill="#EFE9FD"/><g transform="translate(605.5,117.5) scale(0.79)" fill="#6240C4"><path d="M14.59 2.59c-.38-.38-.89-.59-1.42-.59H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8.83c0-.53-.21-1.04-.59-1.41l-4.82-4.83zM15 18H9c-.55 0-1-.45-1-1s.45-1 1-1h6c.55 0 1 .45 1 1s-.45 1-1 1zm0-4H9c-.55 0-1-.45-1-1s.45-1 1-1h6c.55 0 1 .45 1 1s-.45 1-1 1zm-2-6V3.5L18.5 9H14c-.55 0-1-.45-1-1z"/></g><text x="636" y="131.5" class="card-title">Ground-Truth Oracle</text><text x="604" y="155" class="card-body">Human-verified outcome:</text><text x="604" y="172.5" class="card-mono">stopped | cleared | blocked</text><text x="604" y="190.0" class="card-body">Expected alert severity</text><text x="604" y="207.5" class="card-mono">manifest.json</text><g filter="url(#lift)"><rect x="870" y="100" width="222" height="144" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 882,100 L 1080,100 Q 1092,100 1092,104 L 1092,105 L 870,105 L 870,104 Q 870,100 882,100 Z" fill="#1B7A3A"/></g><rect x="882" y="114" width="26" height="26" rx="7" fill="#E4F5E9"/><g transform="translate(885.5,117.5) scale(0.79)" fill="#1B7A3A"><path d="M19 8H5c-1.1 0-2-.9-2-2s.9-2 2-2h14c1.1 0 2 .9 2 2s-.9 2-2 2zm0 2H5c-1.1 0-2 .9-2 2s.9 2 2 2h14c1.1 0 2-.9 2-2s-.9-2-2-2zm0 6H5c-1.1 0-2 .9-2 2s.9 2 2 2h14c1.1 0 2-.9 2-2s-.9-2-2-2z"/></g><text x="916" y="131.5" class="card-title">Evaluation Metrics</text><text x="884" y="155" class="card-body">TP / FP / TN / FN matrix</text><text x="884" y="172.5" class="card-body">Precision &amp; Recall</text><text x="884" y="190.0" class="card-body">Alert lead-time latency</text><text x="884" y="207.5" class="card-body">vs. Threshold baselines</text><line x1="264" y1="172" x2="310" y2="172" stroke="#1A5FC4" stroke-width="1.8" marker-end="url(#arr-blue)"/><text x="287.0" y="164.0" text-anchor="middle" class="edge-lbl" fill="#1A5FC4">Input</text><line x1="542" y1="172" x2="588" y2="172" stroke="#9A5600" stroke-width="1.8" marker-end="url(#arr-amber)"/><text x="565.0" y="164.0" text-anchor="middle" class="edge-lbl" fill="#9A5600">Verdict</text><line x1="822" y1="172" x2="868" y2="172" stroke="#6240C4" stroke-width="1.8" marker-end="url(#arr-purple)"/><text x="845.0" y="164.0" text-anchor="middle" class="edge-lbl" fill="#6240C4">Score</text><rect x="28" y="278" width="1064" height="28" rx="8" fill="#DFF4F2" stroke="#B2E3DD" stroke-width="1"/><text x="560.0" y="296" text-anchor="middle" class="footer" fill="#0E7168">Canonical seed suite: green_clear (safe) · yellow_dilemma (critical) · red_stop (critical) · lead_blocking · cutin_right</text>
 </svg>
