@@ -1,0 +1,4 @@
+# bindgen (FFmpeg and OpenCV bindings) loads libclang at build time; Ubuntu ships only the
+# versioned libclang.so.1 without the dev symlink.
+[env]
+LIBCLANG_PATH = "/usr/lib/llvm-14/lib"
